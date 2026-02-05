@@ -152,6 +152,7 @@ export default function Pochi({
                 size="sm"
                 fz={'xs'}
                 fw={500}
+                data-autofocus
               >
                 Cancel
               </Button>

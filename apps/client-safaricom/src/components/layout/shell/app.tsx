@@ -24,7 +24,7 @@ export default function App({ children }: { children: React.ReactNode }) {
 
       <AppShellMain>{children}</AppShellMain>
 
-      <AppShellFooter bg={'var(--mantine-color-dark-8)'}>
+      <AppShellFooter>
         <FooterShellMain />
       </AppShellFooter>
     </AppShell>

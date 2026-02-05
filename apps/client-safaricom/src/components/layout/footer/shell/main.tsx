@@ -11,6 +11,8 @@ import { usePathname } from 'next/navigation';
 export default function Main() {
   const pathname = usePathname();
 
+  const lipa = pathname.includes('lipa-na-m-pesa');
+
   const footerLinks = [
     {
       image: images.icons.app.home.default,
@@ -56,9 +58,14 @@ export default function Main() {
     },
   ];
 
-  return (
+  return lipa ? null : (
     <>
-      <Grid columns={10} px={'xs'} gutter={0}>
+      <Grid
+        bg={'var(--mantine-color-dark-8)'}
+        columns={10}
+        px={'xs'}
+        gutter={0}
+      >
         <GridCol span={2}>
           <NextLink href={footerLinks[0].link} underline="never">
             <Stack

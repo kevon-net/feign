@@ -68,18 +68,18 @@ export default function Pochi() {
             </Text>
           </Stack>
 
-          <Stack gap={'xs'}>
-            <Group justify="space-between">
+          <Stack gap={6}>
+            <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
                 Pay To:
               </Text>
 
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                {paramValues?.name}
+                {paramValues?.name || paramValues?.phone}
               </Text>
             </Group>
 
-            <Group justify="space-between">
+            <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
                 Mobile No:
               </Text>
@@ -89,7 +89,7 @@ export default function Pochi() {
               </Text>
             </Group>
 
-            <Group justify="space-between">
+            <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
                 Amount:
               </Text>
@@ -99,7 +99,7 @@ export default function Pochi() {
               </Text>
             </Group>
 
-            <Group justify="space-between">
+            <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
                 Transaction ID:
               </Text>
@@ -120,7 +120,7 @@ export default function Pochi() {
               </Group>
             </Group>
 
-            <Group justify="space-between">
+            <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
                 Date/Time:
               </Text>

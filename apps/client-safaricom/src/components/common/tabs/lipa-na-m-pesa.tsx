@@ -269,13 +269,14 @@ function PanelPochi() {
       <FavouriteNumbers props={{ title: 'Favourite Pochi La Biashara' }} />
 
       <Stack gap={'xs'}>
-        <Text c={'dimmed'} fz={'sm'}>
+        <Text c={'dimmed'} fz={'xs'}>
           Pochi Details
         </Text>
 
         <TextInput
           aria-label="Phone Number"
           placeholder="Phone Number"
+          type="number"
           size="lg"
           styles={{
             input: {
