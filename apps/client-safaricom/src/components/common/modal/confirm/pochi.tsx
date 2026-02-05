@@ -80,7 +80,7 @@ export default function Pochi({
                 aria-label="Name"
                 placeholder="John Maina"
                 variant="unstyled"
-                size="lg"
+                size="xs"
                 styles={{
                   input: {
                     backgroundColor: 'transparent',
@@ -149,6 +149,9 @@ export default function Pochi({
                 c={'var(--mantine-color-body)'}
                 color="dark.2"
                 onClick={close}
+                size="sm"
+                fz={'xs'}
+                fw={500}
               >
                 Cancel
               </Button>
@@ -162,6 +165,9 @@ export default function Pochi({
                   tt={'uppercase'}
                   c={'var(--mantine-color-body)'}
                   fullWidth
+                  size="sm"
+                  fz={'xs'}
+                  fw={500}
                 >
                   Send
                 </Button>

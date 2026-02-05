@@ -25,15 +25,23 @@ import {
   IconShare,
   IconStar,
 } from '@tabler/icons-react';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 export default function Pochi() {
-  const urlParams: any = getUrlParam(['name', 'phone', 'amount']);
-  const date = getRegionalDate(new Date(), {
-    locale: 'en-GB',
-    format: 'numeric',
-    hourSystem: HourSystem.TWENTY_FOUR,
-  });
+  const [dateValue, setDateValue] = useState<any>(null);
+  const [paramValues, setParamValues] = useState<any>(null);
+
+  useEffect(() => {
+    const urlParams: any = getUrlParam(['name', 'phone', 'amount']);
+    setParamValues(urlParams);
+
+    const date = getRegionalDate(new Date(), {
+      locale: 'en-GB',
+      format: 'numeric',
+      hourSystem: HourSystem.TWENTY_FOUR,
+    });
+    setDateValue(date);
+  }, []);
 
   return (
     <Stack p={'md'}>
@@ -67,7 +75,7 @@ export default function Pochi() {
               </Text>
 
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                {urlParams?.name}
+                {paramValues?.name}
               </Text>
             </Group>
 
@@ -77,7 +85,7 @@ export default function Pochi() {
               </Text>
 
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                {urlParams?.phone}
+                {paramValues?.phone}
               </Text>
             </Group>
 
@@ -87,7 +95,7 @@ export default function Pochi() {
               </Text>
 
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                KSH. {urlParams?.amount}
+                KSH. {paramValues?.amount}
               </Text>
             </Group>
 
@@ -118,7 +126,7 @@ export default function Pochi() {
               </Text>
 
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                {date.date} {date.time}
+                {dateValue?.date} {dateValue?.time}
               </Text>
             </Group>
           </Stack>

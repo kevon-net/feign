@@ -36,19 +36,19 @@ export default function LipaNaMpesa() {
     >
       <TabsList grow justify="center">
         <TabsTab value="buy">
-          <Text component="span" inherit>
+          <Text component="span" inherit fz={'xs'}>
             Buy Goods
           </Text>
         </TabsTab>
 
         <TabsTab value="paybill">
-          <Text component="span" inherit>
+          <Text component="span" inherit fz={'xs'}>
             Paybill
           </Text>
         </TabsTab>
 
         <TabsTab value="pochi">
-          <Text component="span" inherit>
+          <Text component="span" inherit fz={'xs'}>
             Pochi La
             <br /> Biashara
           </Text>
@@ -73,7 +73,7 @@ export default function LipaNaMpesa() {
 function FavouriteNumbers({ props }: { props?: { title?: string } }) {
   return (
     <Stack align="start">
-      <Text c={'dimmed'} fz={'sm'}>
+      <Text c={'dimmed'} fz={'xs'}>
         {props?.title || 'Favourite numbers'}
       </Text>
 
@@ -109,7 +109,7 @@ function PanelBuy() {
             input: {
               backgroundColor: 'var(--mantine-color-body)',
               borderWidth: 2,
-              fontSize: 'var(--mantine-font-size-sm)',
+              fontSize: 'var(--mantine-font-size-xs)',
               fontWeight: 500,
             },
           }}
@@ -127,7 +127,7 @@ function PanelBuy() {
             input: {
               backgroundColor: 'var(--mantine-color-body)',
               borderWidth: 2,
-              fontSize: 'var(--mantine-font-size-sm)',
+              fontSize: 'var(--mantine-font-size-xs)',
               fontWeight: 500,
             },
           }}
@@ -150,8 +150,9 @@ function PanelBuy() {
           c={'var(--mantine-color-body)'}
           tt={'uppercase'}
           lts={1}
-          size="md"
-          fz={'sm'}
+          size="sm"
+          fz={'xs'}
+          fw={500}
         >
           Continue
         </Button>
@@ -174,7 +175,7 @@ function PanelPaybill() {
             input: {
               backgroundColor: 'var(--mantine-color-body)',
               borderWidth: 2,
-              fontSize: 'var(--mantine-font-size-sm)',
+              fontSize: 'var(--mantine-font-size-xs)',
               fontWeight: 500,
             },
           }}
@@ -194,7 +195,7 @@ function PanelPaybill() {
               input: {
                 backgroundColor: 'var(--mantine-color-body)',
                 borderWidth: 2,
-                fontSize: 'var(--mantine-font-size-sm)',
+                fontSize: 'var(--mantine-font-size-xs)',
                 fontWeight: 500,
               },
             }}
@@ -216,7 +217,7 @@ function PanelPaybill() {
             input: {
               backgroundColor: 'var(--mantine-color-body)',
               borderWidth: 2,
-              fontSize: 'var(--mantine-font-size-sm)',
+              fontSize: 'var(--mantine-font-size-xs)',
               fontWeight: 500,
             },
           }}
@@ -239,8 +240,9 @@ function PanelPaybill() {
           c={'var(--mantine-color-body)'}
           tt={'uppercase'}
           lts={1}
-          size="md"
-          fz={'sm'}
+          size="sm"
+          fz={'xs'}
+          fw={500}
         >
           Continue
         </Button>
@@ -279,7 +281,7 @@ function PanelPochi() {
             input: {
               backgroundColor: 'var(--mantine-color-body)',
               borderWidth: 2,
-              fontSize: 'var(--mantine-font-size-sm)',
+              fontSize: 'var(--mantine-font-size-xs)',
               fontWeight: 500,
             },
           }}
@@ -300,7 +302,7 @@ function PanelPochi() {
           input: {
             backgroundColor: 'var(--mantine-color-body)',
             borderWidth: 2,
-            fontSize: 'var(--mantine-font-size-sm)',
+            fontSize: 'var(--mantine-font-size-xs)',
             fontWeight: 500,
           },
         }}
@@ -325,8 +327,9 @@ function PanelPochi() {
             c={'var(--mantine-color-body)'}
             tt={'uppercase'}
             lts={1}
-            size="md"
-            fz={'sm'}
+            size="sm"
+            fz={'xs'}
+            fw={500}
           >
             Continue
           </Button>
