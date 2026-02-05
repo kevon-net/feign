@@ -59,22 +59,22 @@ export const getAppTheme = (params?: AppThemeProps) => {
   const baseTheme: MantineThemeOverride = {
     colors: {
       pri: [
-        '#e1f8ff',
-        '#cbedff',
-        '#9ad7ff',
-        '#64c1ff',
-        '#3aaefe',
-        '#20a2fe',
-        '#099cff',
-        '#0088e4',
-        '#0079cd',
-        '#0068b6',
+        '#e4fbe8',
+        '#c2ecc9',
+        '#9edfa9',
+        '#7ad188',
+        '#55c467', // src (4)
+        '#3baa4e',
+        '#2c843b',
+        '#1e5f29',
+        '#0f3a17',
+        '#001501',
       ],
     },
 
     primaryColor: 'pri',
     defaultRadius: 'sm',
-    primaryShade: { light: 6, dark: 6 },
+    primaryShade: { light: 4, dark: 4 },
     cursorType: 'pointer',
 
     headings: {

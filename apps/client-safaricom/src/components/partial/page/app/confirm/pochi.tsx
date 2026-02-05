@@ -1,0 +1,194 @@
+'use client';
+
+import {
+  ActionIcon,
+  Card,
+  Grid,
+  GridCol,
+  Group,
+  Stack,
+  Text,
+  ThemeIcon,
+} from '@mantine/core';
+import {
+  ICON_SIZE,
+  ICON_STROKE_WIDTH,
+  ICON_WRAPPER_SIZE,
+} from '@repo/constants/sizes';
+import { HourSystem } from '@repo/types/enums';
+import { getRegionalDate } from '@repo/utilities/date-time';
+import { getUrlParam } from '@repo/utilities/url';
+import {
+  IconCheck,
+  IconCopy,
+  IconReceipt,
+  IconShare,
+  IconStar,
+} from '@tabler/icons-react';
+import React from 'react';
+
+export default function Pochi() {
+  const urlParams: any = getUrlParam(['name', 'phone', 'amount']);
+  const date = getRegionalDate(new Date(), {
+    locale: 'en-GB',
+    format: 'numeric',
+    hourSystem: HourSystem.TWENTY_FOUR,
+  });
+
+  return (
+    <Stack p={'md'}>
+      <Card bg={'var(--mantine-color-dark-8)'}>
+        <Stack gap={'lg'}>
+          <Stack gap={'sm'} align="center" justify="center">
+            <Group justify="center">
+              <ThemeIcon
+                size={ICON_WRAPPER_SIZE * 2}
+                variant="outline"
+                radius={99}
+                color="pri.4"
+                style={{ borderWidth: 3 }}
+              >
+                <IconCheck
+                  size={ICON_SIZE * 2.2}
+                  stroke={ICON_STROKE_WIDTH * 1}
+                />
+              </ThemeIcon>
+            </Group>
+
+            <Text inherit c={'pri'} fz={'xs'} fw={500}>
+              The service request is processed successfully
+            </Text>
+          </Stack>
+
+          <Stack gap={'xs'}>
+            <Group justify="space-between">
+              <Text inherit fz={'xs'}>
+                Pay To:
+              </Text>
+
+              <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                {urlParams?.name}
+              </Text>
+            </Group>
+
+            <Group justify="space-between">
+              <Text inherit fz={'xs'}>
+                Mobile No:
+              </Text>
+
+              <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                {urlParams?.phone}
+              </Text>
+            </Group>
+
+            <Group justify="space-between">
+              <Text inherit fz={'xs'}>
+                Amount:
+              </Text>
+
+              <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                KSH. {urlParams?.amount}
+              </Text>
+            </Group>
+
+            <Group justify="space-between">
+              <Text inherit fz={'xs'}>
+                Transaction ID:
+              </Text>
+
+              <Group justify="end" gap={'xs'}>
+                <ActionIcon
+                  size={ICON_WRAPPER_SIZE}
+                  radius={99}
+                  color="pri.4"
+                  variant="transparent"
+                >
+                  <IconCopy size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+                </ActionIcon>
+
+                <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                  {'UB4DJ50D7L'}
+                </Text>
+              </Group>
+            </Group>
+
+            <Group justify="space-between">
+              <Text inherit fz={'xs'}>
+                Date/Time:
+              </Text>
+
+              <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                {date.date} {date.time}
+              </Text>
+            </Group>
+          </Stack>
+        </Stack>
+      </Card>
+
+      <Grid>
+        <GridCol span={4}>
+          <Stack align="center" ta={'center'} gap={'xs'}>
+            <ActionIcon
+              size={ICON_WRAPPER_SIZE * 2.25}
+              radius={99}
+              color="dark.6"
+              c={'dark.1'}
+            >
+              <IconStar
+                size={ICON_SIZE * 1.25}
+                stroke={ICON_STROKE_WIDTH * 1.5}
+              />
+            </ActionIcon>
+
+            <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
+              Add to
+              <br />
+              Favourites
+            </Text>
+          </Stack>
+        </GridCol>
+
+        <GridCol span={4}>
+          <Stack align="center" ta={'center'} gap={'xs'}>
+            <ActionIcon
+              size={ICON_WRAPPER_SIZE * 2.25}
+              radius={99}
+              color="dark.6"
+              c={'dark.1'}
+            >
+              <IconReceipt size={ICON_SIZE * 1.5} stroke={ICON_STROKE_WIDTH} />
+            </ActionIcon>
+
+            <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
+              Download
+              <br />
+              Receipt
+            </Text>
+          </Stack>
+        </GridCol>
+
+        <GridCol span={4}>
+          <Stack align="center" ta={'center'} gap={'xs'}>
+            <ActionIcon
+              size={ICON_WRAPPER_SIZE * 2.25}
+              radius={99}
+              color="dark.6"
+              c={'dark.1'}
+            >
+              <IconShare
+                size={ICON_SIZE * 1.25}
+                stroke={ICON_STROKE_WIDTH * 1.25}
+              />
+            </ActionIcon>
+
+            <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
+              Share
+              <br />
+              Details
+            </Text>
+          </Stack>
+        </GridCol>
+      </Grid>
+    </Stack>
+  );
+}
