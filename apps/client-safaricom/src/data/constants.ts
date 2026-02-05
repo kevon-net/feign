@@ -1,6 +1,7 @@
 import { getUrlPrefix, HOSTNAME_CLIENT_SAFARICOM } from '@repo/constants/paths';
 
 export const APP_NAME = 'MySafaricom';
+export const APP_DESC = 'Desc goes here';
 
 export const BASE_URL_CLIENT = `${getUrlPrefix(HOSTNAME_CLIENT_SAFARICOM)}${HOSTNAME_CLIENT_SAFARICOM}`;
 
@@ -10,7 +11,7 @@ export const AUTH_URLS = {
   CHECK_EMAIL: `${BASE_URL_CLIENT}/auth/check-email`,
   ERROR: `${BASE_URL_CLIENT}/auth/error`,
   SIGN_OUT: `${BASE_URL_CLIENT}/auth/sign-out`,
-  REDIRECT: { DEFAULT: '/' },
+  REDIRECT: { DEFAULT: '/app' },
 };
 
 export const APP_SHELL = {
