@@ -5,6 +5,7 @@
     { "mode": "auto" },
 
     { "directory": "packages/client-web", "changeProcessCWD": true },
+    { "directory": "packages/client-safaricom", "changeProcessCWD": true },
     { "directory": "packages/server", "changeProcessCWD": true },
 
     { "directory": "packages/components", "changeProcessCWD": true },

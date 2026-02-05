@@ -1,0 +1,17 @@
+.tab {
+  &[data-active] {
+    background-color: transparent;
+
+    .tabLabel {
+      color: var(--mantine-color-pri-4);
+    }
+  }
+}
+
+.tabLabel {
+  color: var(--mantine-color-dark-3);
+}
+
+// .panel {
+//   border-color: transparent;
+// }
