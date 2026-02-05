@@ -12,7 +12,7 @@ export async function GET() {
     description: APP_DESC,
     lang: 'en',
     dir: 'ltr',
-    scope: '/app',
+    scope: '/',
     start_url: AUTH_URLS.REDIRECT.DEFAULT,
     display: 'standalone',
     display_override: ['window-controls-overlay', 'standalone'],
