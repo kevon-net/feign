@@ -2,6 +2,7 @@
 
 import {
   ActionIcon,
+  Button,
   Card,
   Grid,
   GridCol,
@@ -130,73 +131,83 @@ export default function Pochi() {
               </Text>
             </Group>
           </Stack>
+
+          <Group mt={'sm'}>
+            <Button
+              radius={'xl'}
+              tt={'uppercase'}
+              c={'var(--mantine-color-body)'}
+              fullWidth
+              size="sm"
+              fz={'xs'}
+              color="pri.5"
+              lts={1}
+              fw={500}
+            >
+              Done
+            </Button>
+          </Group>
         </Stack>
       </Card>
 
-      <Grid>
-        <GridCol span={4}>
-          <Stack align="center" ta={'center'} gap={'xs'}>
-            <ActionIcon
-              size={ICON_WRAPPER_SIZE * 2.25}
-              radius={99}
-              color="dark.6"
-              c={'dark.1'}
-            >
-              <IconStar
-                size={ICON_SIZE * 1.25}
-                stroke={ICON_STROKE_WIDTH * 1.5}
-              />
-            </ActionIcon>
+      <Group justify="center" wrap="nowrap" gap={'xl'}>
+        <Stack align="center" ta={'center'} gap={'xs'}>
+          <ActionIcon
+            size={ICON_WRAPPER_SIZE * 2}
+            radius={99}
+            color="dark.6"
+            c={'dark.1'}
+          >
+            <IconStar
+              size={ICON_SIZE * 1.25}
+              stroke={ICON_STROKE_WIDTH * 1.5}
+            />
+          </ActionIcon>
 
-            <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
-              Add to
-              <br />
-              Favourites
-            </Text>
-          </Stack>
-        </GridCol>
+          <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
+            Add to
+            <br />
+            Favourites
+          </Text>
+        </Stack>
 
-        <GridCol span={4}>
-          <Stack align="center" ta={'center'} gap={'xs'}>
-            <ActionIcon
-              size={ICON_WRAPPER_SIZE * 2.25}
-              radius={99}
-              color="dark.6"
-              c={'dark.1'}
-            >
-              <IconReceipt size={ICON_SIZE * 1.5} stroke={ICON_STROKE_WIDTH} />
-            </ActionIcon>
+        <Stack align="center" ta={'center'} gap={'xs'}>
+          <ActionIcon
+            size={ICON_WRAPPER_SIZE * 2}
+            radius={99}
+            color="dark.6"
+            c={'dark.1'}
+          >
+            <IconReceipt size={ICON_SIZE * 1.5} stroke={ICON_STROKE_WIDTH} />
+          </ActionIcon>
 
-            <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
-              Download
-              <br />
-              Receipt
-            </Text>
-          </Stack>
-        </GridCol>
+          <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
+            Download
+            <br />
+            Receipt
+          </Text>
+        </Stack>
 
-        <GridCol span={4}>
-          <Stack align="center" ta={'center'} gap={'xs'}>
-            <ActionIcon
-              size={ICON_WRAPPER_SIZE * 2.25}
-              radius={99}
-              color="dark.6"
-              c={'dark.1'}
-            >
-              <IconShare
-                size={ICON_SIZE * 1.25}
-                stroke={ICON_STROKE_WIDTH * 1.25}
-              />
-            </ActionIcon>
+        <Stack align="center" ta={'center'} gap={'xs'}>
+          <ActionIcon
+            size={ICON_WRAPPER_SIZE * 2}
+            radius={99}
+            color="dark.6"
+            c={'dark.1'}
+          >
+            <IconShare
+              size={ICON_SIZE * 1.25}
+              stroke={ICON_STROKE_WIDTH * 1.25}
+            />
+          </ActionIcon>
 
-            <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
-              Share
-              <br />
-              Details
-            </Text>
-          </Stack>
-        </GridCol>
-      </Grid>
+          <Text inherit fz={'xs'} fw={500} c={'dimmed'} lh={1.25}>
+            Share
+            <br />
+            Details
+          </Text>
+        </Stack>
+      </Group>
     </Stack>
   );
 }
