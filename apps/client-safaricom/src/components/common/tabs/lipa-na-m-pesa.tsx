@@ -297,6 +297,17 @@ function PanelPochi() {
     }
   }, [recipients, form.values.phone]);
 
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!recipients.length) return;
+    if (!form.values.existingPhone) return;
+
+    if (form.isTouched()) {
+      form.setFieldValue('phone', form.values.existingPhone);
+    }
+  }, [recipients, form.values.existingPhone]);
+
   return (
     <Stack p={'md'}>
       <FavouriteNumbers props={{ title: 'Favourite Pochi La Biashara' }} />
