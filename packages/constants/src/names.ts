@@ -19,6 +19,7 @@ export const LOCAL_STORAGE_NAME = {
   COUNTRY: 'country',
   COUNTRIES: 'countries',
   MANTINE_COLOR_SCHEME_VALUE: 'mantine-color-scheme-value',
+  CODE_PROVIDED: 'code-provided',
 };
 
 export const PARAM_NAME = {

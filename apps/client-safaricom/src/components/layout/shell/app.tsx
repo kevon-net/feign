@@ -10,9 +10,15 @@ import {
 import HeaderShellMain from '../header/shell/main';
 import FooterShellMain from '../footer/shell/main';
 import { APP_SHELL } from '@/data/constants';
+import { useAuthCode } from '@/hooks/auth';
+import PartialPageAuth from '@/components/partial/page/app/auth';
 
 export default function App({ children }: { children: React.ReactNode }) {
-  return (
+  const { authorized } = useAuthCode();
+
+  return authorized == false ? (
+    <PartialPageAuth />
+  ) : (
     <AppShell
       withBorder={false}
       header={{ height: APP_SHELL.HEADER }}
