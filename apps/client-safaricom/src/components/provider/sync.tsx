@@ -12,7 +12,7 @@ import { useDebouncedCallback, useNetwork } from '@mantine/hooks';
 import { useStoreSession } from '@repo/libraries/zustand/stores/session';
 import { useStoreSyncStatus } from '@repo/libraries/zustand/stores/sync-status';
 import { handleSync, syncToServerAfterDelay } from '@/utilities/sync';
-import { useSyncCategories, useSyncPosts } from '@/hooks/sync';
+import { useSyncRecipients } from '@/hooks/sync';
 import { SyncParams } from '@repo/types/sync';
 import { useSyncQueue } from '@repo/utilities/sync';
 
@@ -38,12 +38,17 @@ export default function Sync({ children }: { children: React.ReactNode }) {
     clientOnly: true,
   };
 
-  useSyncPosts({
-    syncFunction: (i: SyncParams) => enqueueSync({ ...i, ...restProps }),
-    online: networkStatus.online,
-  });
+  // useSyncPosts({
+  //   syncFunction: (i: SyncParams) => enqueueSync({ ...i, ...restProps }),
+  //   online: networkStatus.online,
+  // });
 
-  useSyncCategories({
+  // useSyncCategories({
+  //   syncFunction: (i: SyncParams) => enqueueSync({ ...i, ...restProps }),
+  //   online: networkStatus.online,
+  // });
+
+  useSyncRecipients({
     syncFunction: (i: SyncParams) => enqueueSync({ ...i, ...restProps }),
     online: networkStatus.online,
   });

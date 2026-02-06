@@ -15,6 +15,7 @@ import {
   STORE_NAME,
 } from '@repo/constants/names';
 import { useStorePost } from '@repo/libraries/zustand/stores/post';
+import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
 import { loadInitialData } from '@/utilities/store';
 import {
   getFromLocalStorage,
@@ -40,6 +41,7 @@ import {
 } from '@repo/libraries/zustand/stores/shell';
 import { samplePosts } from '@/data/sample/posts';
 import { postsGet } from '@repo/handlers/requests/database/posts';
+import { recipientsGet } from '@repo/handlers/requests/database/recipients';
 import {
   ThemeValue,
   useStoreTheme,
@@ -224,30 +226,57 @@ export const useStoreData = (params?: {
   const prevItemsRef = useRef<any[]>([]);
 
   const { session } = useStoreSession();
-  const { setPosts } = useStorePost();
+  // const { setPosts } = useStorePost();
+  const { setRecipients } = useStoreRecipient();
+
+  // useEffect(() => {
+  //   if (!session) return;
+  //   if (prevItemsRef.current.length) return;
+
+  //   const loadPosts = async () => {
+  //     await loadInitialData({
+  //       prevItemsRef,
+  //       dataStore: STORE_NAME.POSTS,
+  //       session,
+  //       dataFetchFunction: async () => {
+  //         if (clientOnly) {
+  //           return {
+  //             items: [],
+  //           };
+  //         } else {
+  //           return await postsGet();
+  //         }
+  //       },
+  //       stateUpdateFunction: (stateUpdateItems) => setPosts(stateUpdateItems),
+  //     });
+  //   };
+
+  //   loadPosts();
+  // }, [session]);
 
   useEffect(() => {
     if (!session) return;
     if (prevItemsRef.current.length) return;
 
-    const loadPosts = async () => {
+    const loadRecipients = async () => {
       await loadInitialData({
         prevItemsRef,
-        dataStore: STORE_NAME.POSTS,
+        dataStore: STORE_NAME.RECIPIENTS,
         session,
         dataFetchFunction: async () => {
           if (clientOnly) {
             return {
-              items: samplePosts, // TODO: remove this after testing
+              items: [],
             };
           } else {
-            return await postsGet();
+            return await recipientsGet();
           }
         },
-        stateUpdateFunction: (stateUpdateItems) => setPosts(stateUpdateItems),
+        stateUpdateFunction: (stateUpdateItems) =>
+          setRecipients(stateUpdateItems),
       });
     };
 
-    loadPosts();
+    loadRecipients();
   }, [session]);
 };
