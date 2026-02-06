@@ -128,3 +128,18 @@ model Comment {
   @@unique([name, content, post_id, profile_id])
   @@map(name: "comments")
 }
+
+model Recipient {
+  id    String @id @default(uuid())
+  name  String
+  phone String
+
+  status Status @default(ACTIVE)
+
+  created_at  DateTime   @default(now())
+  updated_at  DateTime   @updatedAt
+  sync_status SyncStatus @default(SYNCED)
+
+  @@unique([name, phone])
+  @@map(name: "recipients")
+}

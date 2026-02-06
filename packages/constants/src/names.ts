@@ -39,4 +39,5 @@ export const STORE_NAME = {
   SETTINGS: 'settings',
   POSTS: 'posts',
   CATEGORIES: 'categories',
+  RECIPIENTS: 'recipients',
 };

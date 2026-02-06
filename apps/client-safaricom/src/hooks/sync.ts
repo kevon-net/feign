@@ -14,6 +14,8 @@ import { useStoreCategory } from '@repo/libraries/zustand/stores/category';
 import { SyncParams } from '@repo/types/sync';
 import { useDebouncedCallback } from '@mantine/hooks';
 import { DEBOUNCE_VALUE } from '@repo/constants/sizes';
+import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
+import { recipientsUpdate } from '@repo/handlers/requests/database/recipients';
 
 export const useSyncPosts = (params: {
   syncFunction: (input: SyncParams) => void;
@@ -91,4 +93,43 @@ export const useSyncCategories = (params: {
   }, [categories, deletedCategories, debounceSyncCategories, online]);
 
   return { syncCategories: debounceSyncCategories };
+};
+
+export const useSyncRecipients = (params: {
+  syncFunction: (input: SyncParams) => void;
+  online: boolean;
+}) => {
+  const { syncFunction, online } = params;
+
+  const {
+    recipients,
+    deleted: deletedRecipients,
+    setRecipients,
+    clearDeletedRecipients,
+  } = useStoreRecipient();
+
+  const handleSyncRecipients = useDebouncedCallback(() => {
+    syncFunction({
+      items: recipients || [],
+      deletedItems: deletedRecipients,
+      dataStore: STORE_NAME.RECIPIENTS,
+      stateUpdateFunctionDeleted: () => clearDeletedRecipients(),
+      stateUpdateFunction: (i) => setRecipients(i),
+      serverUpdateFunction: async (i, di) => await recipientsUpdate(i, di),
+    });
+  }, DEBOUNCE_VALUE);
+
+  const debounceSyncRecipients = useDebouncedCallback(
+    handleSyncRecipients,
+    DEBOUNCE_VALUE
+  );
+
+  useEffect(() => {
+    if (recipients === undefined && deletedRecipients === undefined) return;
+    if (!recipients?.length && !deletedRecipients?.length) return;
+
+    debounceSyncRecipients();
+  }, [recipients, deletedRecipients, debounceSyncRecipients, online]);
+
+  return { syncRecipients: debounceSyncRecipients };
 };
