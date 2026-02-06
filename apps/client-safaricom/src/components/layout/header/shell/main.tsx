@@ -16,11 +16,15 @@ import React from 'react';
 import { APP_SHELL } from '@/data/constants';
 import { usePathname } from 'next/navigation';
 import NextLink from '@repo/components/common/anchor/next-link';
+import { crumbify } from '@repo/utilities/url';
 
 export default function Main() {
   const pathname = usePathname();
 
   const lipa = pathname.includes('lipa-na-m-pesa');
+
+  const crumbs = crumbify(pathname);
+  const label = crumbs[crumbs.length - 1].label;
 
   return lipa ? (
     <Lipa />
@@ -28,9 +32,16 @@ export default function Main() {
     <Grid gutter={0} px={'md'}>
       <GridCol span={7}>
         <Group justify="end" gap={'xs'} mih={APP_SHELL.HEADER}>
-          <Title order={2} fw={500} tt={'uppercase'} fz={'md'}>
-            M-Pesa
-          </Title>
+          {label == 'App' ? null : (
+            <Title
+              order={2}
+              fw={500}
+              tt={lipa ? 'uppercase' : undefined}
+              fz={'md'}
+            >
+              {lipa ? 'M-Pesa' : label}
+            </Title>
+          )}
         </Group>
       </GridCol>
 
