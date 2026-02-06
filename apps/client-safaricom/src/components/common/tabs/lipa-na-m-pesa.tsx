@@ -320,7 +320,6 @@ function PanelPochi() {
         {existing && (
           <Select
             aria-label="Existing Phone Number"
-            placeholder=""
             inputMode="numeric"
             size="lg"
             styles={{
@@ -337,7 +336,7 @@ function PanelPochi() {
               },
             }}
             data={[
-              { label: 'Existing Phone Number', value: '' },
+              { label: '0', value: '' },
               ...(recipients || []).map((ri) => {
                 return { label: `${ri.phone} (${ri.name})`, value: ri.phone };
               }),
