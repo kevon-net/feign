@@ -1,10 +1,12 @@
 'use client';
 
 import {
+  ActionIcon,
   Button,
   Center,
   Group,
   NumberInput,
+  Select,
   Stack,
   Tabs,
   TabsList,
@@ -23,6 +25,8 @@ import {
 } from '@repo/constants/sizes';
 import { useForm } from '@mantine/form';
 import ModalConfirmPochi from '../modal/confirm/pochi';
+import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
+import { useEffect, useState } from 'react';
 
 export default function LipaNaMpesa() {
   return (
@@ -252,10 +256,13 @@ function PanelPaybill() {
 }
 
 function PanelPochi() {
+  const [existing, setExisting] = useState(false);
+
   const form = useForm({
     // mode: 'uncontrolled',
     initialValues: {
       name: '',
+      existingPhone: '',
       phone: '',
       amount: '',
     },
@@ -263,6 +270,32 @@ function PanelPochi() {
 
   const valid =
     form.values.phone.length == 10 && Number(form.values.amount) > 0;
+
+  const { recipients } = useStoreRecipient();
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!recipients.length) return;
+
+    if (form.values.phone.length == 10) {
+      const recipient = recipients.find((ri) => ri.phone == form.values.phone);
+
+      if (!recipient) return;
+
+      form.setValues({
+        ...form.values,
+        name: recipient.name,
+        existingPhone: form.values.phone,
+      });
+    } else {
+      form.setValues({
+        ...form.values,
+        name: '',
+        existingPhone: '',
+      });
+    }
+  }, [recipients, form.values.phone]);
 
   return (
     <Stack p={'md'}>
@@ -272,6 +305,40 @@ function PanelPochi() {
         <Text c={'dimmed'} fz={'xs'}>
           Pochi Details
         </Text>
+
+        {existing && (
+          <Select
+            aria-label="Existing Phone Number"
+            placeholder="Existing Phone Number"
+            // type="number"
+            inputMode="numeric"
+            size="lg"
+            styles={{
+              input: {
+                backgroundColor: 'var(--mantine-color-body)',
+                borderWidth: 2,
+                fontSize: 'var(--mantine-font-size-xs)',
+                fontWeight: 500,
+              },
+              dropdown: { padding: 0 },
+              option: {
+                padding: '7.5px var(--mantine-font-size-xs)',
+                fontSize: 'var(--mantine-font-size-sm)',
+              },
+            }}
+            data={[
+              { label: 'Existing Phone Number', value: '' },
+              ...(recipients || []).map((ri) => {
+                return { label: `${ri.phone} (${ri.name})`, value: ri.phone };
+              }),
+            ]}
+            searchable
+            checkIconPosition="right"
+            allowDeselect={false}
+            limit={5}
+            {...form.getInputProps('existingPhone')}
+          />
+        )}
 
         <TextInput
           aria-label="Phone Number"
@@ -288,7 +355,13 @@ function PanelPochi() {
           }}
           rightSection={
             <Center c={'var(--mantine-color-white)'}>
-              <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+              <ActionIcon
+                size={ICON_SIZE + 4}
+                variant="transparent"
+                onClick={() => setExisting(!existing)}
+              >
+                <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+              </ActionIcon>
             </Center>
           }
           {...form.getInputProps('phone')}

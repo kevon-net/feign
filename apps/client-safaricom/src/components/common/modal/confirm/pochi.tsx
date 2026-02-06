@@ -15,8 +15,10 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import NextLink from '@repo/components/common/anchor/next-link';
 import { UseFormReturnType } from '@mantine/form';
+import { useRouter } from 'next/navigation';
+import { useRecipientActions } from '@repo/hooks/actions/recipient';
+import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
 
 export default function Pochi({
   props,
@@ -26,11 +28,13 @@ export default function Pochi({
     form: UseFormReturnType<
       {
         name: string;
+        existingPhone: string;
         phone: string;
         amount: string;
       },
       (values: { name: string; phone: string; amount: string }) => {
         name: string;
+        existingPhone: string;
         phone: string;
         amount: string;
       }
@@ -39,8 +43,13 @@ export default function Pochi({
   };
   children: React.ReactNode;
 }) {
+  const router = useRouter();
+
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState(true);
+
+  const { recipients } = useStoreRecipient();
+  const { recipientCreate } = useRecipientActions();
 
   useEffect(() => {
     // set timeout to set loading to false
@@ -50,6 +59,25 @@ export default function Pochi({
 
     return () => clearTimeout(timer);
   });
+
+  const handleSend = () => {
+    const formValues = props.form.values;
+
+    const exists = recipients?.find(
+      (ri) => ri.phone == formValues.phone.trim()
+    );
+
+    if (!exists) {
+      recipientCreate({
+        name: formValues.name.trim(),
+        phone: formValues.phone.trim(),
+      });
+    }
+
+    router.push(
+      `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&phone=${formValues.phone}&amount=${formValues.amount}`
+    );
+  };
 
   return (
     <>
@@ -157,22 +185,18 @@ export default function Pochi({
                 Cancel
               </Button>
 
-              <NextLink
-                href={`/app/m-pesa/lipa-na-m-pesa/confirmed?name=${props.form.values.name}&phone=${props.form.values.phone}&amount=${props.form.values.amount}`}
-                w={'100%'}
+              <Button
+                radius={'xl'}
+                tt={'uppercase'}
+                c={'var(--mantine-color-body)'}
+                fullWidth
+                size="sm"
+                fz={'xs'}
+                fw={500}
+                onClick={handleSend}
               >
-                <Button
-                  radius={'xl'}
-                  tt={'uppercase'}
-                  c={'var(--mantine-color-body)'}
-                  fullWidth
-                  size="sm"
-                  fz={'xs'}
-                  fw={500}
-                >
-                  Send
-                </Button>
-              </NextLink>
+                Send
+              </Button>
             </Group>
           </Stack>
         )}
