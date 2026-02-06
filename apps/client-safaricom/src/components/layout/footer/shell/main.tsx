@@ -7,18 +7,25 @@ import ImageDefault from '@repo/components/common/images/default';
 import { images } from '@/assets/images';
 import { APP_NAME, APP_SHELL } from '@/data/constants';
 import { usePathname } from 'next/navigation';
+import { crumbify } from '@repo/utilities/url';
 
 export default function Main() {
   const pathname = usePathname();
 
   const lipa = pathname.includes('lipa-na-m-pesa');
 
+  const crumbs = crumbify(pathname);
+  const label = crumbs[crumbs.length - 1].label;
+
   const footerLinks = [
     {
-      image: images.icons.app.home.default,
+      image:
+        label == 'App'
+          ? images.icons.app.home.active
+          : images.icons.app.home.default,
       link: '/app',
       label: 'Home',
-      color: 'var(--mantine-color-text)',
+      color: label == 'App' ? 'green' : 'var(--mantine-color-text)',
     },
     {
       image: pathname.includes('/m-pesa')
