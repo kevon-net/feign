@@ -320,8 +320,7 @@ function PanelPochi() {
         {existing && (
           <Select
             aria-label="Existing Phone Number"
-            placeholder="Existing Phone Number"
-            // type="number"
+            placeholder=""
             inputMode="numeric"
             size="lg"
             styles={{
