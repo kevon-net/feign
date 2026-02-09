@@ -12,7 +12,7 @@ import { linkify } from '@repo/utilities/url';
 
 export const config: DBConfig = {
   name: linkify(APP_NAME),
-  version: 1,
+  version: 2,
   stores: [
     {
       name: STORE_NAME.SETTINGS,

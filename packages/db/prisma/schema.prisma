@@ -130,9 +130,12 @@ model Comment {
 }
 
 model Recipient {
-  id    String @id @default(uuid())
-  name  String
-  phone String
+  id        String @id @default(uuid())
+  name      String
+  phone     String
+  till      String
+  payBill   String
+  accountNo String
 
   status Status @default(ACTIVE)
 

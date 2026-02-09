@@ -1,0 +1,45 @@
+import { useForm, UseFormReturnType } from '@mantine/form';
+
+export enum PayType {
+  PAYBILL = 'paybill',
+  POCHI = 'pochi',
+}
+
+export type FormPayValues = {
+  name: string;
+  existing: string;
+  phone: string;
+  existingPhone: string;
+  till: string;
+  existingTill: string;
+  payBill: string;
+  existingPayBill: string;
+  accountNo: string;
+  existingAccountNo: string;
+  amount: string;
+};
+
+export type FormPay = UseFormReturnType<
+  FormPayValues,
+  (values: FormPayValues) => FormPayValues
+>;
+
+export const useFormPay = () => {
+  const form = useForm({
+    initialValues: {
+      name: '',
+      existing: '',
+      phone: '',
+      existingPhone: '',
+      till: '',
+      existingTill: '',
+      payBill: '',
+      existingPayBill: '',
+      accountNo: '',
+      existingAccountNo: '',
+      amount: '',
+    },
+  });
+
+  return { form };
+};

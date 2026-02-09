@@ -28,12 +28,20 @@ import {
 } from '@tabler/icons-react';
 import React, { useEffect, useState } from 'react';
 
-export default function Pochi() {
+export default function Pay() {
+  const [balance, setBalance] = useState(false);
   const [dateValue, setDateValue] = useState<any>(null);
   const [paramValues, setParamValues] = useState<any>(null);
 
   useEffect(() => {
-    const urlParams: any = getUrlParam(['name', 'phone', 'amount']);
+    const urlParams: any = getUrlParam([
+      'name',
+      'phone',
+      'paybill',
+      'account',
+      'amount',
+    ]);
+
     setParamValues(urlParams);
 
     const date = getRegionalDate(new Date(), {
@@ -41,6 +49,7 @@ export default function Pochi() {
       format: 'numeric',
       hourSystem: HourSystem.TWENTY_FOUR,
     });
+
     setDateValue(date);
   }, []);
 
@@ -80,15 +89,41 @@ export default function Pochi() {
               </Text>
             </Group>
 
-            <Group justify="space-between" align="end">
-              <Text inherit fz={'xs'}>
-                Mobile No:
-              </Text>
+            {paramValues?.phone && (
+              <Group justify="space-between" align="end">
+                <Text inherit fz={'xs'}>
+                  Mobile No:
+                </Text>
 
-              <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                {paramValues?.phone}
-              </Text>
-            </Group>
+                <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                  {paramValues?.phone}
+                </Text>
+              </Group>
+            )}
+
+            {paramValues?.paybill && (
+              <>
+                <Group justify="space-between" align="end">
+                  <Text inherit fz={'xs'}>
+                    Business No:
+                  </Text>
+
+                  <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                    {paramValues?.paybill}
+                  </Text>
+                </Group>
+
+                <Group justify="space-between" align="end">
+                  <Text inherit fz={'xs'}>
+                    Account No:
+                  </Text>
+
+                  <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                    {paramValues?.account}
+                  </Text>
+                </Group>
+              </>
+            )}
 
             <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
@@ -129,6 +164,22 @@ export default function Pochi() {
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
                 {dateValue?.date} {dateValue?.time}
               </Text>
+            </Group>
+
+            <Group justify="space-between" align="end">
+              <Text
+                inherit
+                fz={'xs'}
+                td={'underline'}
+                c={'pri'}
+                fw={500}
+                onClick={() => setBalance(!balance)}
+                style={{ cursor: 'pointer' }}
+              >
+                Show Balance
+              </Text>
+
+              {/* {balance && <Text inherit fz={'sm'} fw={500} ta={'end'}></Text>} */}
             </Group>
           </Stack>
 
