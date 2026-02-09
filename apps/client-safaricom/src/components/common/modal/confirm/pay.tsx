@@ -149,25 +149,39 @@ export default function Pay({
               />
             </div>
 
-            <Stack gap={'xs'}>
-              <Stack gap={0}>
-                <Text component="span" inherit c={'dimmed'} fz={'xs'} fw={500}>
-                  Paybill No:
-                </Text>
-                <Title order={4} fz={'md'} fw={500}>
-                  {props.form.values.payBill}
-                </Title>
-              </Stack>
+            {props.form.values.payBill && (
+              <Stack gap={'xs'}>
+                <Stack gap={0}>
+                  <Text
+                    component="span"
+                    inherit
+                    c={'dimmed'}
+                    fz={'xs'}
+                    fw={500}
+                  >
+                    Paybill No:
+                  </Text>
+                  <Title order={4} fz={'md'} fw={500}>
+                    {props.form.values.payBill}
+                  </Title>
+                </Stack>
 
-              <Stack gap={0}>
-                <Text component="span" inherit c={'dimmed'} fz={'xs'} fw={500}>
-                  Account Number:
-                </Text>
-                <Title order={4} fz={'md'} fw={500}>
-                  {props.form.values.accountNo}
-                </Title>
+                <Stack gap={0}>
+                  <Text
+                    component="span"
+                    inherit
+                    c={'dimmed'}
+                    fz={'xs'}
+                    fw={500}
+                  >
+                    Account Number:
+                  </Text>
+                  <Title order={4} fz={'md'} fw={500}>
+                    {props.form.values.accountNo}
+                  </Title>
+                </Stack>
               </Stack>
-            </Stack>
+            )}
 
             <Divider />
 

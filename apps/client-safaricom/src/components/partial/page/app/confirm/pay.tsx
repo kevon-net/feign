@@ -166,21 +166,22 @@ export default function Pay() {
               </Text>
             </Group>
 
-            <Group justify="space-between" align="end">
-              <Text
-                inherit
-                fz={'xs'}
-                td={'underline'}
-                c={'pri'}
-                fw={500}
-                onClick={() => setBalance(!balance)}
-                style={{ cursor: 'pointer' }}
-              >
-                Show Balance
-              </Text>
+            {paramValues?.paybill && (
+              <Group justify="space-between" align="end" mt={3}>
+                <Text
+                  inherit
+                  fz={'xs'}
+                  c={'pri'}
+                  fw={500}
+                  onClick={() => setBalance(!balance)}
+                  style={{ cursor: 'pointer' }}
+                >
+                  Show Balance
+                </Text>
 
-              {/* {balance && <Text inherit fz={'sm'} fw={500} ta={'end'}></Text>} */}
-            </Group>
+                {/* {balance && <Text inherit fz={'sm'} fw={500} ta={'end'}></Text>} */}
+              </Group>
+            )}
           </Stack>
 
           <Group mt={'sm'}>
