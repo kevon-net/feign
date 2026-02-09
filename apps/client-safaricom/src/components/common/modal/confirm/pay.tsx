@@ -15,31 +15,19 @@ import {
   TextInput,
   Title,
 } from '@mantine/core';
-import { UseFormReturnType } from '@mantine/form';
 import { useRouter } from 'next/navigation';
 import { useRecipientActions } from '@repo/hooks/actions/recipient';
 import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
+import { FormPay, PayType } from '@/hooks/form/pay';
 
-export default function Pochi({
+export default function Pay({
   props,
   children,
 }: {
   props: {
-    form: UseFormReturnType<
-      {
-        name: string;
-        existingPhone: string;
-        phone: string;
-        amount: string;
-      },
-      (values: { name: string; phone: string; amount: string }) => {
-        name: string;
-        existingPhone: string;
-        phone: string;
-        amount: string;
-      }
-    >;
+    form: FormPay;
     disabled?: boolean;
+    variant: PayType;
   };
   children: React.ReactNode;
 }) {
@@ -63,20 +51,58 @@ export default function Pochi({
   const handleSend = () => {
     const formValues = props.form.values;
 
-    const exists = recipients?.find(
-      (ri) => ri.phone == formValues.phone.trim()
-    );
+    let exists: boolean = false;
 
-    if (!exists) {
-      recipientCreate({
-        name: formValues.name.trim(),
-        phone: formValues.phone.trim(),
-      });
+    switch (props.variant) {
+      case PayType.PAYBILL:
+        exists = !!recipients?.find((ri) => {
+          const paybill = ri.payBill == formValues.payBill.trim();
+          const accountNo = ri.accountNo == formValues.accountNo.trim();
+          return paybill && accountNo;
+        });
+        break;
+
+      case PayType.POCHI:
+        exists = !!recipients?.find(
+          (ri) => ri.phone == formValues.phone.trim()
+        );
+        break;
+
+      default:
+        break;
     }
 
-    router.push(
-      `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&phone=${formValues.phone}&amount=${formValues.amount}`
-    );
+    switch (props.variant) {
+      case PayType.PAYBILL:
+        if (!exists) {
+          recipientCreate({
+            name: formValues.name.trim(),
+            payBill: formValues.payBill.trim(),
+            accountNo: formValues.accountNo.trim(),
+          });
+        }
+
+        router.push(
+          `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&paybill=${formValues.payBill}&account=${formValues.accountNo}&amount=${formValues.amount}`
+        );
+        break;
+
+      case PayType.POCHI:
+        if (!exists) {
+          recipientCreate({
+            name: formValues.name.trim(),
+            phone: formValues.phone.trim(),
+          });
+        }
+
+        router.push(
+          `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&phone=${formValues.phone}&amount=${formValues.amount}`
+        );
+        break;
+
+      default:
+        break;
+    }
   };
 
   return (
@@ -101,12 +127,14 @@ export default function Pochi({
           >
             <div>
               <Text component="span" inherit c={'pri'} fz={'xs'}>
-                Send Money To:
+                {props.form.values.phone ? 'Send Money To:' : 'Pay to:'}
               </Text>
 
               <TextInput
                 aria-label="Name"
-                placeholder="John Maina"
+                placeholder={
+                  props.form.values.phone ? 'John Maina' : 'Account Name'
+                }
                 variant="unstyled"
                 size="xs"
                 styles={{
@@ -119,8 +147,27 @@ export default function Pochi({
                 }}
                 {...props.form.getInputProps('name')}
               />
-              {/* <Title order={3}>{'John Smith'}</Title> */}
             </div>
+
+            <Stack gap={'xs'}>
+              <Stack gap={0}>
+                <Text component="span" inherit c={'dimmed'} fz={'xs'} fw={500}>
+                  Paybill No:
+                </Text>
+                <Title order={4} fz={'md'} fw={500}>
+                  {props.form.values.payBill}
+                </Title>
+              </Stack>
+
+              <Stack gap={0}>
+                <Text component="span" inherit c={'dimmed'} fz={'xs'} fw={500}>
+                  Account Number:
+                </Text>
+                <Title order={4} fz={'md'} fw={500}>
+                  {props.form.values.accountNo}
+                </Title>
+              </Stack>
+            </Stack>
 
             <Divider />
 
@@ -195,7 +242,7 @@ export default function Pochi({
                 fw={500}
                 onClick={handleSend}
               >
-                Send
+                {props.form.values.payBill ? 'Pay' : 'Send'}
               </Button>
             </Group>
           </Stack>

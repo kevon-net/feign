@@ -23,10 +23,11 @@ import {
   ICON_STROKE_WIDTH,
   ICON_WRAPPER_SIZE,
 } from '@repo/constants/sizes';
-import { useForm } from '@mantine/form';
-import ModalConfirmPochi from '../modal/confirm/pochi';
+import ModalConfirmPay from '../modal/confirm/pay';
 import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
 import { useEffect, useState } from 'react';
+import { PayType, useFormPay } from '@/hooks/form/pay';
+import { RecipientGet } from '@repo/types/models/recipient';
 
 export default function LipaNaMpesa() {
   return (
@@ -166,13 +167,121 @@ function PanelBuy() {
 }
 
 function PanelPaybill() {
+  const [search, setSearch] = useState(false);
+
+  const { form } = useFormPay();
+
+  const valid =
+    form.values.payBill.length > 4 &&
+    form.values.accountNo.length &&
+    Number(form.values.amount) > 0;
+
+  const { recipients } = useStoreRecipient();
+  const [payBillRecipients, setPayBillRecipients] = useState<RecipientGet[]>(
+    []
+  );
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+
+    setPayBillRecipients(recipients.filter((ri) => !!ri.payBill));
+  }, [recipients]);
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!payBillRecipients.length) return;
+
+    if (form.values.payBill.length > 4) {
+      const recipient = payBillRecipients.find(
+        (ri) => ri.payBill == form.values.payBill
+      );
+
+      if (!recipient) return;
+
+      form.setValues({
+        ...form.values,
+        name: recipient.name,
+        existingPayBill: form.values.payBill,
+      });
+    } else {
+      form.setValues({
+        ...form.values,
+        name: '',
+        existingPayBill: '',
+      });
+    }
+  }, [recipients, form.values.payBill]);
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!payBillRecipients.length) return;
+    if (!form.values.existingPayBill) return;
+
+    if (form.isTouched()) {
+      const existingRecipient = payBillRecipients.find(
+        (ri) => ri.payBill == form.values.existingPayBill
+      );
+
+      if (!existingRecipient) return;
+
+      form.setValues({
+        ...form.values,
+        name: existingRecipient.name,
+        payBill: existingRecipient.payBill,
+        accountNo: existingRecipient.accountNo,
+      });
+
+      setSearch(false);
+    }
+  }, [recipients, form.values.existingPayBill]);
+
   return (
     <Stack p={'md'}>
       <FavouriteNumbers />
 
       <Stack>
+        {search && (
+          <Select
+            aria-label="Existing PayBill"
+            placeholder="Existing PayBill"
+            inputMode="numeric"
+            type="number"
+            size="lg"
+            styles={{
+              input: {
+                backgroundColor: 'var(--mantine-color-body)',
+                borderWidth: 2,
+                fontSize: 'var(--mantine-font-size-xs)',
+                fontWeight: 500,
+              },
+              dropdown: { padding: 0 },
+              option: {
+                padding: '7.5px var(--mantine-font-size-xs)',
+                fontSize: 'var(--mantine-font-size-sm)',
+              },
+            }}
+            data={[
+              ...payBillRecipients.map((ri) => {
+                return {
+                  label: `${ri.payBill} (${ri.name})`,
+                  value: ri.payBill,
+                };
+              }),
+            ]}
+            searchable
+            checkIconPosition="right"
+            limit={5}
+            {...form.getInputProps('existingPayBill')}
+          />
+        )}
+
         <TextInput
           aria-label="PayBill Number"
+          inputMode="numeric"
+          type="number"
           placeholder="PayBill Number"
           size="lg"
           styles={{
@@ -185,13 +294,21 @@ function PanelPaybill() {
           }}
           rightSection={
             <Center c={'var(--mantine-color-white)'}>
-              <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+              <ActionIcon
+                size={ICON_SIZE + 4}
+                variant="transparent"
+                onClick={() => setSearch(!search)}
+                disabled={!payBillRecipients.length}
+              >
+                <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+              </ActionIcon>
             </Center>
           }
+          {...form.getInputProps('payBill')}
         />
 
         <Stack gap={5}>
-          <NumberInput
+          <TextInput
             aria-label="Account Number"
             placeholder="Account Number"
             size="lg"
@@ -203,19 +320,21 @@ function PanelPaybill() {
                 fontWeight: 500,
               },
             }}
-            rightSection={<></>}
+            maxLength={20}
+            {...form.getInputProps('accountNo')}
           />
 
           <Group justify="end" px={'md'}>
             <Text component="span" inherit c={'dimmed'} ta={'end'} fz={'xs'}>
-              0/20
+              {form.values.accountNo.length}/20
             </Text>
           </Group>
         </Stack>
 
-        <NumberInput
+        <TextInput
           aria-label="Amount"
           placeholder="Amount"
+          inputMode="numeric"
           size="lg"
           styles={{
             input: {
@@ -233,53 +352,60 @@ function PanelPaybill() {
               />
             </Center>
           }
+          {...form.getInputProps('amount')}
         />
       </Stack>
 
       <Group>
-        <Button
-          fullWidth
-          radius={'xl'}
-          color="dark.2"
-          c={'var(--mantine-color-body)'}
-          tt={'uppercase'}
-          lts={1}
-          size="sm"
-          fz={'xs'}
-          fw={500}
+        <ModalConfirmPay
+          props={{ form, disabled: !valid, variant: PayType.PAYBILL }}
         >
-          Continue
-        </Button>
+          <Button
+            fullWidth
+            radius={'xl'}
+            color={valid ? 'pri' : 'dark.2'}
+            c={'var(--mantine-color-body)'}
+            tt={'uppercase'}
+            lts={1}
+            size="sm"
+            fz={'xs'}
+            fw={500}
+          >
+            Continue
+          </Button>
+        </ModalConfirmPay>
       </Group>
     </Stack>
   );
 }
 
 function PanelPochi() {
-  const [existing, setExisting] = useState(false);
+  const [search, setSearch] = useState(false);
 
-  const form = useForm({
-    // mode: 'uncontrolled',
-    initialValues: {
-      name: '',
-      existingPhone: '',
-      phone: '',
-      amount: '',
-    },
-  });
+  const { form } = useFormPay();
 
   const valid =
     form.values.phone.length == 10 && Number(form.values.amount) > 0;
 
   const { recipients } = useStoreRecipient();
+  const [pochiRecipients, setPochiRecipients] = useState<RecipientGet[]>([]);
 
   useEffect(() => {
     if (recipients === undefined) return;
     if (recipients === null) return;
-    if (!recipients.length) return;
+
+    setPochiRecipients(recipients.filter((ri) => !!ri.phone));
+  }, [recipients]);
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!pochiRecipients.length) return;
 
     if (form.values.phone.length == 10) {
-      const recipient = recipients.find((ri) => ri.phone == form.values.phone);
+      const recipient = pochiRecipients.find(
+        (ri) => ri.phone == form.values.phone
+      );
 
       if (!recipient) return;
 
@@ -300,11 +426,12 @@ function PanelPochi() {
   useEffect(() => {
     if (recipients === undefined) return;
     if (recipients === null) return;
-    if (!recipients.length) return;
+    if (!pochiRecipients.length) return;
     if (!form.values.existingPhone) return;
 
     if (form.isTouched()) {
       form.setFieldValue('phone', form.values.existingPhone);
+      setSearch(false);
     }
   }, [recipients, form.values.existingPhone]);
 
@@ -317,10 +444,12 @@ function PanelPochi() {
           Pochi Details
         </Text>
 
-        {existing && (
+        {search && (
           <Select
             aria-label="Existing Phone Number"
+            placeholder="Existing Phone Number"
             inputMode="numeric"
+            type="number"
             size="lg"
             styles={{
               input: {
@@ -336,14 +465,12 @@ function PanelPochi() {
               },
             }}
             data={[
-              { label: '0', value: '' },
-              ...(recipients || []).map((ri) => {
+              ...pochiRecipients.map((ri) => {
                 return { label: `${ri.phone} (${ri.name})`, value: ri.phone };
               }),
             ]}
             searchable
             checkIconPosition="right"
-            allowDeselect={false}
             limit={5}
             {...form.getInputProps('existingPhone')}
           />
@@ -352,6 +479,7 @@ function PanelPochi() {
         <TextInput
           aria-label="Phone Number"
           placeholder="Phone Number"
+          inputMode="numeric"
           type="number"
           size="lg"
           styles={{
@@ -367,7 +495,8 @@ function PanelPochi() {
               <ActionIcon
                 size={ICON_SIZE + 4}
                 variant="transparent"
-                onClick={() => setExisting(!existing)}
+                onClick={() => setSearch(!search)}
+                disabled={!pochiRecipients.length}
               >
                 <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
               </ActionIcon>
@@ -377,9 +506,10 @@ function PanelPochi() {
         />
       </Stack>
 
-      <NumberInput
+      <TextInput
         aria-label="Amount"
         placeholder="Amount"
+        inputMode="numeric"
         size="lg"
         styles={{
           input: {
@@ -390,7 +520,7 @@ function PanelPochi() {
           },
         }}
         rightSection={
-          <Center pr={'md'}>
+          <Center>
             <IconChevronDown
               size={ICON_SIZE}
               stroke={ICON_STROKE_WIDTH * 1.5}
@@ -402,7 +532,9 @@ function PanelPochi() {
       />
 
       <Group>
-        <ModalConfirmPochi props={{ form, disabled: !valid }}>
+        <ModalConfirmPay
+          props={{ form, disabled: !valid, variant: PayType.POCHI }}
+        >
           <Button
             fullWidth
             radius={'xl'}
@@ -416,7 +548,7 @@ function PanelPochi() {
           >
             Continue
           </Button>
-        </ModalConfirmPochi>
+        </ModalConfirmPay>
       </Group>
     </Stack>
   );
