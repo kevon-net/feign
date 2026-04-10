@@ -28,6 +28,8 @@ import { useStoreRecipient } from '@repo/libraries/zustand/stores/recipient';
 import { useEffect, useState } from 'react';
 import { PayType, useFormPay } from '@/hooks/form/pay';
 import { RecipientGet } from '@repo/types/models/recipient';
+import { sortArray } from '@repo/utilities/array';
+import { Order } from '@repo/types/enums';
 
 export default function LipaNaMpesa() {
   return (
@@ -465,7 +467,11 @@ function PanelPochi() {
               },
             }}
             data={[
-              ...pochiRecipients.map((ri) => {
+              ...sortArray(
+                pochiRecipients,
+                (i) => i.phone,
+                Order.ASCENDING
+              ).map((ri) => {
                 return { label: `${ri.phone} (${ri.name})`, value: ri.phone };
               }),
             ]}
