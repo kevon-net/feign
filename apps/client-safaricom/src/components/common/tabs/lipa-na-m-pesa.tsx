@@ -471,7 +471,8 @@ function PanelPochi() {
             ]}
             searchable
             checkIconPosition="right"
-            limit={5}
+            // limit={5}
+            maxDropdownHeight={200}
             {...form.getInputProps('existingPhone')}
           />
         )}
