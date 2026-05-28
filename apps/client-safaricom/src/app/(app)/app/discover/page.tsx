@@ -10,7 +10,7 @@ export default function Discover() {
   return (
     <LayoutPage>
       <Center py={SECTION_SPACING * 2}>
-        <Loader type="dots" />
+        <div>{/* <Loader type="dots" /> */}</div>
       </Center>
     </LayoutPage>
   );

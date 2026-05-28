@@ -36,8 +36,9 @@ export default function Pay() {
   useEffect(() => {
     const urlParams: any = getUrlParam([
       'name',
-      'phone',
+      'till',
       'paybill',
+      'phone',
       'account',
       'amount',
     ]);
@@ -89,14 +90,14 @@ export default function Pay() {
               </Text>
             </Group>
 
-            {paramValues?.phone && (
+            {paramValues?.till && (
               <Group justify="space-between" align="end">
                 <Text inherit fz={'xs'}>
-                  Mobile No:
+                  Till No:
                 </Text>
 
                 <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                  {paramValues?.phone}
+                  {paramValues?.till}
                 </Text>
               </Group>
             )}
@@ -125,6 +126,18 @@ export default function Pay() {
               </>
             )}
 
+            {paramValues?.phone && (
+              <Group justify="space-between" align="end">
+                <Text inherit fz={'xs'}>
+                  Mobile No:
+                </Text>
+
+                <Text inherit fz={'sm'} fw={500} ta={'end'}>
+                  {paramValues?.phone}
+                </Text>
+              </Group>
+            )}
+
             <Group justify="space-between" align="end">
               <Text inherit fz={'xs'}>
                 Amount:
@@ -140,18 +153,21 @@ export default function Pay() {
                 Transaction ID:
               </Text>
 
-              <Group justify="end" gap={'xs'}>
+              <Group justify="end" gap={5}>
                 <ActionIcon
-                  size={ICON_WRAPPER_SIZE}
+                  size={ICON_WRAPPER_SIZE - 2}
                   radius={99}
                   color="pri.4"
                   variant="transparent"
                 >
-                  <IconCopy size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+                  <IconCopy
+                    size={ICON_SIZE - 2}
+                    stroke={ICON_STROKE_WIDTH * 1.5}
+                  />
                 </ActionIcon>
 
                 <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                  {'UB4DJ50D7L'}
+                  {'UDRDJ2805T'}
                 </Text>
               </Group>
             </Group>
@@ -162,11 +178,11 @@ export default function Pay() {
               </Text>
 
               <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                {dateValue?.date} {dateValue?.time}
+                {(dateValue?.date || '').replaceAll('/', '-')} {dateValue?.time}
               </Text>
             </Group>
 
-            {paramValues?.paybill && (
+            {(paramValues?.paybill || paramValues?.till) && (
               <Group justify="space-between" align="end" mt={3}>
                 <Text
                   inherit

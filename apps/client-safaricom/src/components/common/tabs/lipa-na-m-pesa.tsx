@@ -81,7 +81,7 @@ function FavouriteNumbers({ props }: { props?: { title?: string } }) {
   return (
     <Stack align="start">
       <Text c={'dimmed'} fz={'xs'}>
-        {props?.title || 'Favourite numbers'}
+        {props?.title || 'Favourite Numbers'}
       </Text>
 
       <Stack gap={5} align="center" ta={'center'}>
@@ -103,14 +103,105 @@ function FavouriteNumbers({ props }: { props?: { title?: string } }) {
 }
 
 function PanelBuy() {
+  const [search, setSearch] = useState(false);
+
+  const { form } = useFormPay();
+
+  const valid = form.values.till.length >= 4 && Number(form.values.amount) > 0;
+
+  const { recipients } = useStoreRecipient();
+  const [tillRecipients, setTillRecipients] = useState<RecipientGet[]>([]);
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+
+    setTillRecipients(recipients.filter((ri) => !!ri.till));
+  }, [recipients]);
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!tillRecipients.length) return;
+
+    if (form.values.till.length >= 4) {
+      const recipient = tillRecipients.find(
+        (ri) => ri.till == form.values.till
+      );
+
+      if (!recipient) return;
+
+      form.setValues({
+        ...form.values,
+        name: recipient.name,
+        existingTill: form.values.till,
+      });
+    } else {
+      form.setValues({
+        ...form.values,
+        name: '',
+        existingTill: '',
+      });
+    }
+  }, [recipients, form.values.till]);
+
+  useEffect(() => {
+    if (recipients === undefined) return;
+    if (recipients === null) return;
+    if (!tillRecipients.length) return;
+    if (!form.values.existingTill) return;
+
+    if (form.isTouched()) {
+      form.setFieldValue('till', form.values.existingTill);
+      setSearch(false);
+    }
+  }, [recipients, form.values.existingTill]);
+
   return (
     <Stack p={'md'}>
       <FavouriteNumbers />
 
       <Stack>
+        {search && (
+          <Select
+            aria-label="Existing Till Number"
+            placeholder="Existing Till Number"
+            inputMode="numeric"
+            type="number"
+            size="lg"
+            styles={{
+              input: {
+                backgroundColor: 'var(--mantine-color-body)',
+                borderWidth: 2,
+                fontSize: 'var(--mantine-font-size-xs)',
+                fontWeight: 500,
+              },
+              dropdown: { padding: 0 },
+              option: {
+                padding: '7.5px var(--mantine-font-size-xs)',
+                fontSize: 'var(--mantine-font-size-sm)',
+              },
+            }}
+            data={[
+              ...sortArray(tillRecipients, (i) => i.till, Order.ASCENDING).map(
+                (ri) => {
+                  return { label: `${ri.till} (${ri.name})`, value: ri.till };
+                }
+              ),
+            ]}
+            searchable
+            checkIconPosition="right"
+            // limit={5}
+            maxDropdownHeight={200}
+            {...form.getInputProps('existingTill')}
+          />
+        )}
+
         <TextInput
           aria-label="Till Number"
           placeholder="Till Number"
+          inputMode="numeric"
+          type="number"
           size="lg"
           styles={{
             input: {
@@ -122,13 +213,23 @@ function PanelBuy() {
           }}
           rightSection={
             <Center c={'var(--mantine-color-white)'}>
-              <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+              <ActionIcon
+                size={ICON_SIZE + 4}
+                variant="transparent"
+                onClick={() => setSearch(!search)}
+                disabled={!tillRecipients.length}
+              >
+                <IconSearch size={ICON_SIZE} stroke={ICON_STROKE_WIDTH * 1.5} />
+              </ActionIcon>
             </Center>
           }
+          {...form.getInputProps('till')}
         />
-        <NumberInput
+
+        <TextInput
           aria-label="Amount"
           placeholder="Amount"
+          inputMode="numeric"
           size="lg"
           styles={{
             input: {
@@ -146,23 +247,29 @@ function PanelBuy() {
               />
             </Center>
           }
+          {...form.getInputProps('amount')}
+          defaultValue={''}
         />
       </Stack>
 
       <Group>
-        <Button
-          fullWidth
-          radius={'xl'}
-          color="dark.2"
-          c={'var(--mantine-color-body)'}
-          tt={'uppercase'}
-          lts={1}
-          size="sm"
-          fz={'xs'}
-          fw={500}
+        <ModalConfirmPay
+          props={{ form, disabled: !valid, variant: PayType.TILL }}
         >
-          Continue
-        </Button>
+          <Button
+            fullWidth
+            radius={'xl'}
+            color={valid ? 'pri' : 'dark.2'}
+            c={'var(--mantine-color-body)'}
+            tt={'uppercase'}
+            lts={1}
+            size="sm"
+            fz={'xs'}
+            fw={500}
+          >
+            Continue
+          </Button>
+        </ModalConfirmPay>
       </Group>
     </Stack>
   );

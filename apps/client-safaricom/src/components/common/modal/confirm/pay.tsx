@@ -68,6 +68,10 @@ export default function Pay({
         );
         break;
 
+      case PayType.TILL:
+        exists = !!recipients?.find((ri) => ri.till == formValues.till.trim());
+        break;
+
       default:
         break;
     }
@@ -97,6 +101,19 @@ export default function Pay({
 
         router.push(
           `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&phone=${formValues.phone}&amount=${formValues.amount}`
+        );
+        break;
+
+      case PayType.TILL:
+        if (!exists) {
+          recipientCreate({
+            name: formValues.name.trim(),
+            till: formValues.till.trim(),
+          });
+        }
+
+        router.push(
+          `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&till=${formValues.till}&amount=${formValues.amount}`
         );
         break;
 

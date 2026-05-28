@@ -3,6 +3,7 @@ import { useForm, UseFormReturnType } from '@mantine/form';
 export enum PayType {
   PAYBILL = 'paybill',
   POCHI = 'pochi',
+  TILL = 'till',
 }
 
 export type FormPayValues = {
