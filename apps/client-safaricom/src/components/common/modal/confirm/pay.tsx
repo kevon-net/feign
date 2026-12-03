@@ -87,7 +87,7 @@ export default function Pay({
         }
 
         router.push(
-          `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&paybill=${formValues.payBill}&account=${formValues.accountNo}&amount=${formValues.amount}`
+          `/app/m-pesa/lipa-na-m-pesa/confirmed?id=${formValues.id}&name=${formValues.name}&paybill=${formValues.payBill}&account=${formValues.accountNo}&amount=${formValues.amount}`
         );
         break;
 
@@ -100,7 +100,7 @@ export default function Pay({
         }
 
         router.push(
-          `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&phone=${formValues.phone}&amount=${formValues.amount}`
+          `/app/m-pesa/lipa-na-m-pesa/confirmed?id=${formValues.id}&name=${formValues.name}&phone=${formValues.phone}&amount=${formValues.amount}`
         );
         break;
 
@@ -113,7 +113,7 @@ export default function Pay({
         }
 
         router.push(
-          `/app/m-pesa/lipa-na-m-pesa/confirmed?name=${formValues.name}&till=${formValues.till}&amount=${formValues.amount}`
+          `/app/m-pesa/lipa-na-m-pesa/confirmed?id=${formValues.id}&name=${formValues.name}&till=${formValues.till}&amount=${formValues.amount}`
         );
         break;
 
@@ -146,6 +146,21 @@ export default function Pay({
               <Text component="span" inherit c={'pri'} fz={'xs'}>
                 {props.form.values.phone ? 'Send Money To:' : 'Pay to:'}
               </Text>
+
+              <TextInput
+                aria-label="Id"
+                variant="unstyled"
+                size="xs"
+                styles={{
+                  input: {
+                    backgroundColor: 'transparent',
+                    borderWidth: 0,
+                    fontSize: '1rem',
+                    fontWeight: 500,
+                  },
+                }}
+                {...props.form.getInputProps('id')}
+              />
 
               <TextInput
                 aria-label="Name"

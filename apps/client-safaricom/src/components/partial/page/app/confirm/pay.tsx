@@ -35,6 +35,7 @@ export default function Pay() {
 
   useEffect(() => {
     const urlParams: any = getUrlParam([
+      'id',
       'name',
       'till',
       'paybill',
@@ -167,7 +168,7 @@ export default function Pay() {
                 </ActionIcon>
 
                 <Text inherit fz={'sm'} fw={500} ta={'end'}>
-                  {'UDRDJ2805T'}
+                  {paramValues?.id || 'UDRDJ2805T'}
                 </Text>
               </Group>
             </Group>

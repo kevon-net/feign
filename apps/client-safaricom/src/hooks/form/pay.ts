@@ -7,6 +7,7 @@ export enum PayType {
 }
 
 export type FormPayValues = {
+  id: string;
   name: string;
   existing: string;
   phone: string;
@@ -28,6 +29,7 @@ export type FormPay = UseFormReturnType<
 export const useFormPay = () => {
   const form = useForm({
     initialValues: {
+      id: 'UL3DJ4IZBM',
       name: '',
       existing: '',
       phone: '',
